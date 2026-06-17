@@ -47,6 +47,12 @@ public class Register_Activity extends AppCompatActivity {
             }
         });
 
+        Button btnlogin=findViewById(R.id.login);
+        btnlogin.setOnClickListener(v->{
+            startActivity(new Intent(this,Login_Activity.class));
+            finish();
+        });
+
 
 
     }
