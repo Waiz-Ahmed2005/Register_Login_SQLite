@@ -4,7 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context=".Register_Activity">
+    tools:context=".Register_Activity"
+    android:layout_margin="40dp"
+    >
+
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
