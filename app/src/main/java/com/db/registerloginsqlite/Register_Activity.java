@@ -2,22 +2,10 @@ package com.db.registerloginsqlite;
 
 import android.content.Intent;
 import android.os.Bundle;
-
-import com.google.android.material.snackbar.Snackbar;
-
 import androidx.appcompat.app.AppCompatActivity;
-
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.db.registerloginsqlite.databinding.ActivityRegisterBinding;
 
 public class Register_Activity extends AppCompatActivity {
     EditText edname;
@@ -35,9 +23,10 @@ public class Register_Activity extends AppCompatActivity {
         edname=findViewById(R.id.name);
         edpass=findViewById(R.id.password);
         btnReg=findViewById(R.id.btnregister);
-        db=new dbconn(getApplicationContext());
+        db=new dbconn(this);
 
         btnReg.setOnClickListener(v->{
+            btnReg.setText("WAIZ");
             if(edname.getText().toString().isEmpty()||edpass.getText().toString().isEmpty()){
                 Toast.makeText(getApplicationContext(),"Fill all Fields",Toast.LENGTH_SHORT).show();
             }
@@ -49,6 +38,8 @@ public class Register_Activity extends AppCompatActivity {
 
                 Intent intent=new Intent(Register_Activity.this,Login_Activity.class);
                 startActivity(intent);
+                finish();
+
             }
             else{
                 Toast.makeText(getApplicationContext(),"Not Added", Toast.LENGTH_SHORT).show();

@@ -2,9 +2,6 @@ package com.db.registerloginsqlite;
 
 import android.content.Intent;
 import android.os.Bundle;
-
-import com.google.android.material.snackbar.Snackbar;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.view.View;
@@ -12,12 +9,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.db.registerloginsqlite.databinding.ActivityLoginBinding;
 
 public class Login_Activity extends AppCompatActivity {
     EditText edname;
@@ -32,11 +23,10 @@ public class Login_Activity extends AppCompatActivity {
 
 
         //Get All Elements
-
         edname = findViewById(R.id.name);
         edpass = findViewById(R.id.password);
         btnLog = findViewById(R.id.btnlogin);
-        db = new dbconn(getApplicationContext());
+        db = new dbconn(this);
 
         btnLog.setOnClickListener(new View.OnClickListener() {
 
@@ -52,7 +42,9 @@ public class Login_Activity extends AppCompatActivity {
                 if (chk) {
                     Toast.makeText(getApplicationContext(), "Successfully Logged In", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(Login_Activity.this, MainActivity.class);
+                    intent.putExtra("name",db.getName(db.getId(edname.getText().toString(), edpass.getText().toString())));
                     startActivity(intent);
+                    finish();
 
                 } else {
                     Toast.makeText(getApplicationContext(), "User Does Not Exists", Toast.LENGTH_SHORT).show();

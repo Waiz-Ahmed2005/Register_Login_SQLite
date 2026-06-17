@@ -1,5 +1,6 @@
 package com.db.registerloginsqlite;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -17,9 +18,13 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        TextView txt=new TextView;
+        Intent intentget=getIntent();
+        String name=intentget.getStringExtra("name");
 
-        txt.setText("Hello User");
+
+        TextView txt=findViewById(R.id.txt);
+
+        txt.setText("Hello "+ name);
 
 
     }
