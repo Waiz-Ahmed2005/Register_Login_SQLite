@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
+import org.mindrot.jbcrypt.BCrypt;
 
 public class dbconn extends SQLiteOpenHelper {
 private static final String dbname="RegDB";
@@ -16,8 +17,9 @@ private static final String dbname="RegDB";
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("Create Table IF NOT EXISTS users(uid INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, password TEXT)");
+        db.execSQL("Create Table IF NOT EXISTS users(uid INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, password TEXT)");
     }
+
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
@@ -29,20 +31,28 @@ private static final String dbname="RegDB";
         SQLiteDatabase db=this.getWritableDatabase();
         ContentValues cv=new ContentValues();
         cv.put("name",name);
-        cv.put("password",password);
+        cv.put("password",BCrypt.hashpw(password,BCrypt.gensalt()));
         long n=db.insert("users",null,cv);
         return n!=-1;
     }
-
+    public boolean checkUsername(String name){
+        SQLiteDatabase db=this.getReadableDatabase();
+        Cursor cu=db.rawQuery("SELECT * FROM users",null);
+        if(cu.getCount()>0)return true;
+        else return false;
+    }
     public boolean checkuser(String name,String password){
         SQLiteDatabase db=this.getReadableDatabase();
-        Cursor cursor=db.rawQuery("Select * FROM users where name=? AND password=?",
-                new String[] {name,password}
+        Cursor cursor=db.rawQuery("Select password FROM users where name=?",
+                new String[] {name}
                 );
-
-        boolean chk=cursor.getCount()>0;
+        if(cursor.moveToFirst()) {
+            String pass = cursor.getString(0);
+            cursor.close();
+            return BCrypt.checkpw(password,pass);
+        }
         cursor.close();
-        return chk;
+        return false;
     }
 
     public String getName(int uid){
@@ -57,8 +67,8 @@ private static final String dbname="RegDB";
 
     public int getId(String name,String password){
         SQLiteDatabase db=this.getReadableDatabase();
-        Cursor cursor=db.rawQuery("Select * FROM users where name=? AND password=?",
-                new String[] {name,password}
+        Cursor cursor=db.rawQuery("Select * FROM users where name=?",
+                new String[] {name}
         );
 
         int id=0;

@@ -26,9 +26,12 @@ public class Register_Activity extends AppCompatActivity {
         db=new dbconn(this);
 
         btnReg.setOnClickListener(v->{
-            btnReg.setText("WAIZ");
             if(edname.getText().toString().isEmpty()||edpass.getText().toString().isEmpty()){
                 Toast.makeText(getApplicationContext(),"Fill all Fields",Toast.LENGTH_SHORT).show();
+            }
+            else if(db.checkUsername(edname.getText().toString())){
+                Toast.makeText(getApplicationContext(),"UserName Already Exists",Toast.LENGTH_SHORT).show();
+                edname.setText("");
             }
 
             else{
