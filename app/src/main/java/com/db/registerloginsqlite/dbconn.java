@@ -37,7 +37,7 @@ private static final String dbname="RegDB";
     }
     public boolean checkUsername(String name){
         SQLiteDatabase db=this.getReadableDatabase();
-        Cursor cu=db.rawQuery("SELECT * FROM users",null);
+        Cursor cu=db.rawQuery("SELECT * FROM users WHERE name=?",new String[] {name});
         if(cu.getCount()>0)return true;
         else return false;
     }
